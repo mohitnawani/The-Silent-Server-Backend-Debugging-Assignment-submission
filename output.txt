@@ -1,0 +1,27 @@
+LOGIN
+
+curl -X POST http://localhost:4000/auth/login \
+-H "Content-Type: application/json" \
+-d '{"email":"test@gmail.com","password":"123456"}'
+
+{"message":"OTP sent","loginSessionId":"pq838r"}
+
+VERIFY OTP 
+
+curl -c cookies.txt -X POST http://localhost:4000/auth/verify-otp \
+-H "Content-Type: application/json" \
+-d '{"loginSessionId":"pq838r","otp":"305027"}'
+
+{"message":"OTP verified","sessionId":"pq838r"}
+
+GET TOKEN
+curl -b cookies.txt -X POST http://localhost:4000/auth/token
+
+{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...","expires_in":900}
+
+PROTECTED ROUTE
+
+curl -X GET http://localhost:4000/protected \
+-H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+
+{"message":"Access granted","user":{"email":"test@gmail.com","sessionId":"pq838r","iat":1770972797,"exp":1770973697},"success_flag":"FLAG-dGVzdEBnbWFpbC5jb21fQ09NUExFVEVEX0FTU0lHTk1FTlQ="}
